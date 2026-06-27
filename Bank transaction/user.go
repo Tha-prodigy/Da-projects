@@ -1,33 +1,25 @@
 package main
 
-import "fmt"
-
 type User struct {
-	userName      string
-	password      string
-	AccountNumber int
-	Balance       float64
+	UserName      string  `json:"username"`
+	Password      string  `json:"password"`
+	AccountNumber int     `json:"accountnumber"`
+	Balance       float64 `json:"balance"`
 }
 
 // var UserMap map[string]User
-var UserMap = map[string]User{
-	"Daniel":  User{userName: "Daniel", password: "1234", AccountNumber: 1001, Balance: 40000},
-	"Michael": User{userName: "Michael", password: "2345", AccountNumber: 1002, Balance: 5000},
-}
+var UserMap = map[string]*User{}
 
-var userMapByAccount = map[int]User{
-	1001: User{userName: "Daniel", AccountNumber: 1001, Balance: 40000},
-	1002: User{userName: "Michael", AccountNumber: 1002, Balance: 5000},
-}
+var userMapByAccount = map[int]*User{}
 
 // validate user's username and password
-func authenticateUser(u, passWord string) (bool, User) {
+func authenticateUser(u, passWord string) (bool, *User) {
 	// var user User
 
 	userDetails, _ := UserMap[u]
-	if passWord != userDetails.password {
+	if passWord != userDetails.Password {
 		// fmt.Println("Incorrect password...")
-		return false, User{}
+		return false, &User{}
 	}
 
 	return true, userDetails
@@ -35,11 +27,11 @@ func authenticateUser(u, passWord string) (bool, User) {
 }
 
 // Validate user's account number
-func authenticatAccountNum(acct int) (bool, string) {
+func authenticatAccountNum(acct int) (bool, *User) {
 	details, exist := userMapByAccount[acct]
 	if !exist {
-		fmt.Println("This account number non-existent, please enter a valid account number...")
-		return false, ""
+		// fmt.Println("This account number non-existent, please enter a valid account number...")
+		return false, &User{}
 	}
-	return true, details.userName
+	return true, details
 }
