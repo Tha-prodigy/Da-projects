@@ -1,0 +1,1 @@
+A cli banking system simulator that allows user to carry out basic banking operations such as account creation, account validation and login, transactions and persistent storage of user data using JSON. 
